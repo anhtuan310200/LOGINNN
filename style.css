@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #23242a;
+}
+
+/* Hiệu ứng thu phóng cho cả khối khi rê chuột vào */
+.box {
+    position: relative;
+    width: 380px;
+    height: 450px; /* Tăng nhẹ chiều cao để đủ chỗ cho nhãn bay */
+    background: #1c1c1c;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.5s; /* Mượt mà khi zoom */
+}
+
+.box:hover {
+    transform: scale(1.03); /* Phóng to 3% khi di chuột vào */
+}
+
+/* Viền Neon xoay tròn */
+.box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 380px;
+    height: 450px;
+    background: linear-gradient(0deg, transparent, transparent, #45f3ff, #45f3ff, #45f3ff);
+    transform-origin: bottom right;
+    animation: animate 6s linear infinite;
+}
+
+.box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 380px;
+    height: 450px;
+    background: linear-gradient(0deg, transparent, transparent, #ff2d75, #ff2d75, #ff2d75);
+    transform-origin: bottom right;
+    animation: animate 6s linear infinite;
+    animation-delay: -3s;
+}
+
+@keyframes animate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.login {
+    position: absolute;
+    inset: 4px;
+    background: #222;
+    padding: 50px 40px;
+    border-radius: 8px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    color: #fff;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+h2 i { color: #ff2d75; margin: 0 5px; }
+
+/* Cấu trúc nhãn bay (Floating Label) */
+.inputBx {
+    position: relative;
+    width: 100%;
+    margin-top: 35px;
+}
+
+.inputBx input {
+    position: relative;
+    width: 100%;
+    padding: 10px 0px 5px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff; /* Chữ trắng khi nhập */
+    font-size: 1em;
+    letter-spacing: 0.05em;
+    z-index: 10;
+    transition: 0.5s;
+}
+
+.inputBx span {
+    position: absolute;
+    left: 0;
+    padding: 10px 0px;
+    font-size: 1em;
+    color: #8f8f8f;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+    transition: 0.5s;
+}
+
+/* Khi nhấn vào hoặc đã có chữ: Chữ bay lên và thu nhỏ */
+.inputBx input:valid ~ span,
+.inputBx input:focus ~ span {
+    color: #45f3ff;
+    transform: translateY(-34px);
+    font-size: 0.75em;
+}
+
+/* Thanh gạch chân đổi màu */
+.inputBx i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    transition: 0.5s;
+}
+
+.inputBx input:valid ~ i,
+.inputBx input:focus ~ i {
+    background: #45f3ff;
+}
+
+/* Nút Submit */
+input[type="submit"] {
+    background: #45f3ff;
+    border: none;
+    padding: 15px;
+    margin-top: 40px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.5s;
+}
+
+input[type="submit"]:hover {
+    box-shadow: 0 0 25px #45f3ff;
+    letter-spacing: 3px; /* Hiệu ứng chữ giãn thêm khi hover nút */
+}
+
+.group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.group a {
+    font-size: 0.75em;
+    color: #8f8f8f;
+    text-decoration: none;
+}
+
+.group a:last-child { color: #ff2d75; }
+
+/* Mobile */
+@media (max-width: 480px) {
+    .box { width: 320px; }
+}
